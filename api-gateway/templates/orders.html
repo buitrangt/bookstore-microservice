@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Orders - BookStore</title>
+    <style>
+        body { font-family: Arial, sans-serif; max-width: 900px; margin: 0 auto; padding: 20px; }
+        h2 { color: #333; }
+        a { color: #4CAF50; }
+        table { width: 100%; border-collapse: collapse; margin-top: 15px; }
+        th, td { padding: 10px; border: 1px solid #ddd; text-align: left; }
+        th { background: #9C27B0; color: white; }
+        tr:nth-child(even) { background: #f2f2f2; }
+        .status { padding: 3px 8px; border-radius: 3px; color: white; font-size: 12px; }
+        .pending { background: #FF9800; }
+        .confirmed { background: #4CAF50; }
+        .shipped { background: #2196F3; }
+        .delivered { background: #009688; }
+        .cancelled { background: #f44336; }
+    </style>
+</head>
+<body>
+    <a href="/">Home</a>
+    <h2>Orders</h2>
+    <table>
+        <tr><th>Order ID</th><th>Customer ID</th><th>Total</th><th>Status</th><th>Created</th></tr>
+        {% for order in orders %}
+        <tr>
+            <td>{{ order.id }}</td>
+            <td>{{ order.customer_id }}</td>
+            <td>${{ order.total_amount }}</td>
+            <td><span class="status {{ order.status }}">{{ order.status }}</span></td>
+            <td>{{ order.created_at }}</td>
+        </tr>
+        {% empty %}
+        <tr><td colspan="5">No orders found.</td></tr>
+        {% endfor %}
+    </table>
+</body>
+</html>

@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Customers - BookStore</title>
+    <style>
+        body { font-family: Arial, sans-serif; max-width: 900px; margin: 0 auto; padding: 20px; }
+        h2 { color: #333; }
+        a { color: #4CAF50; }
+        table { width: 100%; border-collapse: collapse; margin-top: 15px; }
+        th, td { padding: 10px; border: 1px solid #ddd; text-align: left; }
+        th { background: #2196F3; color: white; }
+        tr:nth-child(even) { background: #f2f2f2; }
+        .btn { padding: 5px 10px; background: #FF9800; color: white; text-decoration: none; border-radius: 3px; }
+    </style>
+</head>
+<body>
+    <a href="/">Home</a>
+    <h2>Customer List</h2>
+    <table>
+        <tr><th>ID</th><th>Name</th><th>Email</th><th>Action</th></tr>
+        {% for c in customers %}
+        <tr>
+            <td>{{ c.id }}</td>
+            <td>{{ c.name }}</td>
+            <td>{{ c.email }}</td>
+            <td><a class="btn" href="/cart/{{ c.id }}/">View Cart</a></td>
+        </tr>
+        {% empty %}
+        <tr><td colspan="4">No customers registered.</td></tr>
+        {% endfor %}
+    </table>
+</body>
+</html>
